@@ -84,7 +84,7 @@ export default function ContactPage() {
           </li>
           <li>
             <Link
-              href="https://instagram.com/jli.studio"
+              href="https://www.instagram.com/jli_digital/"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-5 rounded-2xl border border-white/[0.07] bg-[#12121a] px-6 py-5 transition hover:border-[#a259ff]/35 hover:bg-[#151520]"
@@ -96,7 +96,7 @@ export default function ContactPage() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
                   Instagram
                 </span>
-                <p className="mt-1 font-mono text-sm text-white/88">@jli.studio</p>
+                <p className="mt-1 font-mono text-sm text-white/88">@jli_digital</p>
               </div>
             </Link>
           </li>

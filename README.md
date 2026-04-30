@@ -65,7 +65,7 @@ npx serve out
 
 - **`next.config.js`**: `output: 'export'`, `trailingSlash: true`, `images.unoptimized: true` — all compatible with static hosting.
 - **WhatsApp number** and display string: edit `lib/site-config.ts`.
-- **Demo URLs** for Café Lumen and Crown & Steel: see the `TODO` in `app/projects/page.tsx` when Vercel links are ready.
+- **Projects:** Crown & Steel has a live Vercel URL; Café Lumen links to GitHub until the Vercel demo is deployed — then add `liveUrl` in `app/projects/page.tsx`.
 
 ## Repository
 

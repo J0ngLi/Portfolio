@@ -35,7 +35,7 @@ export function Footer() {
             <IconGithub className="h-5 w-5" />
           </Link>
           <Link
-            href="https://instagram.com/jli.studio"
+            href="https://www.instagram.com/jli_digital/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-white/45 transition-colors hover:text-[#a259ff]"

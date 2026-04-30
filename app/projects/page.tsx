@@ -8,14 +8,12 @@ export const metadata: Metadata = {
     "ExamCruncherAI, Caf\u00e9 Lumen, Crown & Steel \u2014 builds for students, hospitality, and local business.",
 };
 
-// TODO: When Vercel demos are live, replace href="#" on "View Demo" for Café Lumen and Crown & Steel with the real URLs in this file.
 type ProjectEntry = {
   title: string;
   description: string;
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
-  demoPlaceholder?: boolean;
 };
 
 const projects: ProjectEntry[] = [
@@ -30,16 +28,17 @@ const projects: ProjectEntry[] = [
   {
     title: "Caf\u00e9 Lumen",
     description:
-      "Full multilingual caf\u00e9 website template with menu, gallery, about section, and contact page. Built in one day.",
+      "Full multilingual caf\u00e9 website template with menu, gallery, about section, and contact page. Built in one day. Vercel demo not deployed yet \u2014 source and setup are on GitHub.",
     tags: ["Multilingual", "Template", "Hospitality"],
-    demoPlaceholder: true,
+    githubUrl: "https://github.com/J0ngLi/cafetemplate",
   },
   {
     title: "Crown & Steel",
     description:
       "Premium barbershop website template with services and pricing, online booking form, gallery, and Google Maps contact page. Built in one day.",
     tags: ["Booking", "Template", "Local business"],
-    demoPlaceholder: true,
+    liveUrl: "https://barbershoptemplate-nine.vercel.app",
+    githubUrl: "https://github.com/J0ngLi/barbershoptemplate",
   },
 ];
 
@@ -101,14 +100,6 @@ export default function ProjectsPage() {
                       className="inline-flex items-center justify-center rounded-full border border-white/15 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/85 transition hover:border-[#4f8ef7]/40 hover:bg-white/[0.04]"
                     >
                       GitHub
-                    </Link>
-                  ) : null}
-                  {project.demoPlaceholder ? (
-                    <Link
-                      href="#"
-                      className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#4f8ef7] to-[#a259ff] px-8 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#0a0a0f] transition hover:brightness-110"
-                    >
-                      View Demo
                     </Link>
                   ) : null}
                 </div>
