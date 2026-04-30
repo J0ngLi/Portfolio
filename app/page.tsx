@@ -1,103 +1,45 @@
-import Image from "next/image";
+import Link from "next/link";
+import { HeroBackdrop } from "@/components/effects/HeroBackdrop";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <section className="relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center overflow-hidden md:min-h-[calc(100vh-4.25rem)]">
+      <HeroBackdrop />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center md:py-32">
+        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-[#4f8ef7]/90 md:text-[11px]">
+          Developer & Founder · London → Berlin
+        </p>
+        <h1 className="font-display mt-7 text-5xl font-semibold leading-[1.05] tracking-tight text-white md:text-7xl lg:text-8xl">
+          JLi Studio
+        </h1>
+        <p className="font-display mx-auto mt-8 max-w-xl text-xl italic text-white/75 md:text-2xl md:leading-relaxed">
+          Websites. AI Tools.{" "}
+          <span className="bg-gradient-to-r from-[#4f8ef7] to-[#a259ff] bg-clip-text font-medium not-italic text-transparent">
+            Built properly.
+          </span>
+        </p>
+
+        <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
+          <Link
+            href="/contact/"
+            className="inline-flex min-w-[200px] items-center justify-center rounded-full bg-gradient-to-r from-[#4f8ef7] to-[#a259ff] px-10 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#0a0a0f] shadow-[0_0_40px_-10px_rgba(79,142,247,0.55)] transition hover:brightness-110"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Get In Touch
+          </Link>
+          <Link
+            href="/projects/"
+            className="group relative inline-flex min-w-[200px] items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/[0.04] px-10 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition hover:border-[#4f8ef7]/50 hover:bg-[#4f8ef7]/10"
           >
-            Read our docs
-          </a>
+            <span className="absolute inset-0 bg-gradient-to-r from-[#4f8ef7]/20 to-[#a259ff]/20 opacity-0 transition group-hover:opacity-100" />
+            <span className="relative">See My Work</span>
+          </Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+
+      <div className="pointer-events-none absolute bottom-10 left-1/2 z-10 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.4em] text-white/25">
+        Scroll
+      </div>
+    </section>
   );
 }

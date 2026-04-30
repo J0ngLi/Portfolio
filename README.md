@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JLi Studio — Portfolio
 
-## Getting Started
+Personal site for **JLi Studio**, built with **Next.js** and exported as **fully static** HTML, CSS, and JavaScript. There is **no Node.js runtime** on the server: Hostinger shared hosting only needs the contents of the `out` folder after you build on your computer.
 
-First, run the development server:
+## Prerequisites
+
+- **Node.js** 18.x or newer ([nodejs.org](https://nodejs.org))
+- npm (comes with Node)
+
+## Run locally (development)
+
+From this project directory:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. Press `Ctrl+C` in the terminal to stop the dev server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build (static export)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This repo uses `output: 'export'` in `next.config.js`. Running the build **does not** start a server; it only generates files.
 
-## Learn More
+```bash
+npm install
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+When the command finishes, upload the **`out`** directory’s **contents** to your host (see below). The `out` folder contains plain `index.html`, other `.html` pages, a `_next` folder with JS/CSS, and assets — suitable for **any static host**, including Hostinger shared hosting **without Node.js**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To preview the static output locally (optional):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx serve out
+```
 
-## Deploy on Vercel
+## Deploy to Hostinger (shared hosting, no Node)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Option A — File Manager
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Run `npm run build` on your machine so the `out` folder is up to date.
+2. Log in to **Hostinger hPanel**.
+3. Open **Files → File Manager**.
+4. Go to **`public_html`** (or the folder for your domain / subdomain).
+5. **Upload** everything **inside** your local `out` folder:
+   - You want `index.html` at the root of `public_html` for the main domain.
+   - Include the **`_next`** folder and any other files Next generated next to `index.html`.
+6. If you are replacing an old site, delete or overwrite old files first to avoid mixed versions.
+
+### Option B — FTP or SFTP
+
+1. Run `npm run build` locally.
+2. In hPanel, note your **FTP/SFTP** host, username, and password (often under **FTP Accounts**).
+3. Connect with a client such as **FileZilla** or **WinSCP**.
+4. Navigate to **`public_html`** on the server.
+5. Upload **all files and folders** from your local **`out`** directory into `public_html` (same layout as locally: `index.html`, `_next`, etc.).
+
+### After upload
+
+- Visit your domain. Clear browser cache or try a private window if you see an old version.
+- No server process or Node app needs to run on Hostinger for this site.
+
+## Configuration notes
+
+- **`next.config.js`**: `output: 'export'`, `trailingSlash: true`, `images.unoptimized: true` — all compatible with static hosting.
+- **WhatsApp number** and display string: edit `lib/site-config.ts`.
+- **Demo URLs** for Café Lumen and Crown & Steel: see the `TODO` in `app/projects/page.tsx` when Vercel links are ready.
+
+## Repository
+
+GitHub: [https://github.com/J0ngLi/Portfolio](https://github.com/J0ngLi/Portfolio)
